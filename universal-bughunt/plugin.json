@@ -1,0 +1,12 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "universal-bughunt",
+  "displayName": "Universal Bug Hunter, Quota Governor & Model Router",
+  "version": "2.6.0",
+  "description": "Reproduce-First bug hunter with test lock, single-file lint, 5h/weekly quota governor, /handoff auto-resume, and ToS-compliant Gemini 4 model/effort routing.",
+  "suggestedPrompts": [
+    "Check all changed files for bugs and fix every issue found",
+    "Route this task using the cheapest capable Gemini 4 tier and ask me before escalating",
+    "Check my 5-hour and 7-day quota usage and active model router configuration"
+  ]
+}

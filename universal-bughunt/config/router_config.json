@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "active_preset": "balanced",
+  "confirm_from_tier": 3,
+  "enabled_pool": {
+    "gemini-4-hydrogen": ["low", "medium"],
+    "gemini-4-neon": ["medium", "high"],
+    "gemini-4-carbon": ["high", "xhigh"]
+  },
+  "presets": {
+    "eco": {
+      "description": "Maximum quota conservation; caps automatic routing at Neon medium and disables Carbon.",
+      "default_ceiling": { "model": "gemini-4-neon", "effort": "medium" },
+      "allow_carbon_escalation": false
+    },
+    "balanced": {
+      "description": "Cheapest-first across Hydrogen and Neon; pauses for user choice at Tier 3+ (Neon high / Carbon).",
+      "default_ceiling": { "model": "gemini-4-neon", "effort": "high" },
+      "allow_carbon_escalation": true
+    },
+    "precision": {
+      "description": "Starts standard multi-file coding at Neon medium and promotes complex/FFI/GPU tasks to Neon high (with user choice).",
+      "default_ceiling": { "model": "gemini-4-neon", "effort": "high" },
+      "allow_carbon_escalation": true
+    },
+    "custom": {
+      "description": "User-defined pool, ceiling, and confirmation tier.",
+      "default_ceiling": { "model": "gemini-4-neon", "effort": "high" },
+      "allow_carbon_escalation": true
+    }
+  },
+  "escalation_ladder": [
+    { "tier": 0, "model": "local", "effort": "none" },
+    { "tier": 1, "model": "gemini-4-hydrogen", "effort": "low" },
+    { "tier": 1, "model": "gemini-4-hydrogen", "effort": "medium" },
+    { "tier": 2, "model": "gemini-4-neon", "effort": "medium" },
+    { "tier": 3, "model": "gemini-4-neon", "effort": "high" },
+    { "tier": 4, "model": "gemini-4-carbon", "effort": "high" },
+    { "tier": 4, "model": "gemini-4-carbon", "effort": "xhigh" }
+  ],
+  "guardrails": {
+    "max_strikes_before_carbon_gate": 2,
+    "soft_cap_downgrade_pct": 80,
+    "cooldown_seconds_on_429": 300,
+    "handoff_max_chars": 4500
+  }
+}

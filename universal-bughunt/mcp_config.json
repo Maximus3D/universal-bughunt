@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "ubh-router": {
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/ubh_mcp_server.py"
+      ],
+      "env": {
+        "UBH_PLUGIN_ROOT": "${PLUGIN_ROOT}",
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}

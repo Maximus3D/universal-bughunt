@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+*.pyc
+.ubh-handoff.md
+BUG_TRIAGE_REPORT.md
